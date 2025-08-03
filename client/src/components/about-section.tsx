@@ -1,6 +1,9 @@
 import { Shield, Wrench, Handshake } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function AboutSection() {
+  const { t } = useLanguage();
+  
   return (
     <section id="about" className="py-20 bg-white">
       <div className="container mx-auto px-4">
@@ -14,27 +17,27 @@ export default function AboutSection() {
           </div>
 
           <div className="animate-on-scroll">
-            <h2 className="text-4xl font-bold text-gray-900 mb-6">Why Choose AutoKey Tbilisi?</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">{t('about.title')}</h2>
             <p className="text-xl text-gray-600 mb-8">
-              We're Tbilisi's most trusted automotive locksmith service, combining years of experience with cutting-edge technology to solve your car key problems quickly and reliably.
+              {t('about.subtitle')}
             </p>
 
             <div className="grid grid-cols-2 gap-6 mb-8">
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">5+</div>
-                <div className="text-gray-600">Years Experience</div>
+                <div className="text-gray-600">{t('about.yearsExperience')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">2000+</div>
-                <div className="text-gray-600">Happy Customers</div>
+                <div className="text-gray-600">{t('about.happyCustomers')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">24/7</div>
-                <div className="text-gray-600">Emergency Service</div>
+                <div className="text-gray-600">{t('about.emergencyService')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary mb-2">15min</div>
-                <div className="text-gray-600">Average Response</div>
+                <div className="text-gray-600">{t('about.averageResponse')}</div>
               </div>
             </div>
 
@@ -44,8 +47,8 @@ export default function AboutSection() {
                   <Shield className="w-6 h-6 text-accent" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900">Licensed & Insured</h4>
-                  <p className="text-gray-600">Fully licensed locksmith service with comprehensive insurance coverage.</p>
+                  <h4 className="font-semibold text-gray-900">{t('about.licensedInsured.title')}</h4>
+                  <p className="text-gray-600">{t('about.licensedInsured.description')}</p>
                 </div>
               </div>
 
@@ -54,8 +57,8 @@ export default function AboutSection() {
                   <Wrench className="w-6 h-6 text-secondary" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900">Professional Equipment</h4>
-                  <p className="text-gray-600">State-of-the-art key cutting and programming equipment in every van.</p>
+                  <h4 className="font-semibold text-gray-900">{t('about.professionalEquipment.title')}</h4>
+                  <p className="text-gray-600">{t('about.professionalEquipment.description')}</p>
                 </div>
               </div>
 
@@ -64,8 +67,8 @@ export default function AboutSection() {
                   <Handshake className="w-6 h-6 text-primary" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900">Satisfaction Guarantee</h4>
-                  <p className="text-gray-600">100% satisfaction guarantee on all our automotive locksmith services.</p>
+                  <h4 className="font-semibold text-gray-900">{t('about.satisfactionGuarantee.title')}</h4>
+                  <p className="text-gray-600">{t('about.satisfactionGuarantee.description')}</p>
                 </div>
               </div>
             </div>

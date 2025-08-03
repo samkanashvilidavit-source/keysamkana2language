@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Key, Phone } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
+import LanguageSwitcher from "@/components/language-switcher";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { t } = useLanguage();
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -33,34 +36,35 @@ export default function Header() {
                 onClick={() => scrollToSection('services')} 
                 className="text-gray-700 hover:text-primary transition-colors"
               >
-                Services
+                {t('header.services')}
               </button>
               <button 
                 onClick={() => scrollToSection('pricing')} 
                 className="text-gray-700 hover:text-primary transition-colors"
               >
-                Pricing
+                {t('header.pricing')}
               </button>
               <button 
                 onClick={() => scrollToSection('about')} 
                 className="text-gray-700 hover:text-primary transition-colors"
               >
-                About
+                {t('header.about')}
               </button>
               <button 
                 onClick={() => scrollToSection('contact')} 
                 className="text-gray-700 hover:text-primary transition-colors"
               >
-                Contact
+                {t('header.contact')}
               </button>
             </nav>
+            <LanguageSwitcher />
             <Button 
               asChild 
               className="bg-red-600 hover:bg-red-700 text-white border-0"
             >
               <a href="tel:+995555123456">
                 <Phone className="w-4 h-4 mr-2" />
-                Emergency
+                {t('header.emergency')}
               </a>
             </Button>
           </div>
@@ -83,33 +87,34 @@ export default function Header() {
                 onClick={() => scrollToSection('services')} 
                 className="text-gray-700 hover:text-primary transition-colors text-left"
               >
-                Services
+                {t('header.services')}
               </button>
               <button 
                 onClick={() => scrollToSection('pricing')} 
                 className="text-gray-700 hover:text-primary transition-colors text-left"
               >
-                Pricing
+                {t('header.pricing')}
               </button>
               <button 
                 onClick={() => scrollToSection('about')} 
                 className="text-gray-700 hover:text-primary transition-colors text-left"
               >
-                About
+                {t('header.about')}
               </button>
               <button 
                 onClick={() => scrollToSection('contact')} 
                 className="text-gray-700 hover:text-primary transition-colors text-left"
               >
-                Contact
+                {t('header.contact')}
               </button>
+              <LanguageSwitcher />
               <Button 
                 asChild 
                 className="bg-red-600 hover:bg-red-700 text-white w-full border-0"
               >
                 <a href="tel:+995555123456">
                   <Phone className="w-4 h-4 mr-2" />
-                  Emergency Call
+                  {t('header.emergencyCall')}
                 </a>
               </Button>
             </nav>

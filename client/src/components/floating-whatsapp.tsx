@@ -1,10 +1,13 @@
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function FloatingWhatsApp() {
+  const { t } = useLanguage();
+  
   const handleWhatsAppClick = () => {
     const phone = '+995555123456';
-    const message = 'Hi! I need automotive locksmith service. Can you help me?';
+    const message = t('whatsapp.message');
     const whatsappUrl = `https://wa.me/${phone.replace(/[^\d]/g, '')}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };

@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Check } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
 
 interface PriceCardProps {
   title: string;
@@ -11,12 +12,14 @@ interface PriceCardProps {
 }
 
 export default function PriceCard({ title, price, description, features, popular }: PriceCardProps) {
+  const { t } = useLanguage();
+  
   return (
     <Card className={`price-card h-full ${popular ? 'bg-primary text-white transform scale-105' : 'bg-white'} animate-on-scroll`}>
       <CardContent className="p-8 text-center h-full flex flex-col">
         {popular && (
           <Badge className="bg-secondary text-primary mb-4 self-center">
-            Most Popular
+            {t('pricing.mostPopular')}
           </Badge>
         )}
         <h3 className={`text-xl font-bold mb-4 ${popular ? 'text-white' : 'text-gray-900'}`}>

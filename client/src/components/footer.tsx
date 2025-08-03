@@ -1,6 +1,9 @@
 import { Key, Phone, Mail, MapPin, Clock, Facebook, Instagram } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function Footer() {
+  const { t } = useLanguage();
+  
   return (
     <footer className="bg-gray-800 text-gray-300 py-12">
       <div className="container mx-auto px-4">
@@ -16,38 +19,38 @@ export default function Footer() {
               </div>
             </div>
             <p className="text-gray-400">
-              Tbilisi's trusted automotive locksmith service since 2019. Professional, reliable, and available 24/7.
+              {t('footer.tagline')}
             </p>
           </div>
 
           <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Services</h4>
+            <h4 className="text-lg font-semibold text-white mb-4">{t('footer.services')}</h4>
             <ul className="space-y-2">
               <li>
                 <a href="#services" className="hover:text-primary transition-colors">
-                  Car Key Replacement
+                  {t('footer.carKeyReplacement')}
                 </a>
               </li>
               <li>
                 <a href="#services" className="hover:text-primary transition-colors">
-                  Key Duplication
+                  {t('footer.keyDuplication')}
                 </a>
               </li>
               <li>
                 <a href="#services" className="hover:text-primary transition-colors">
-                  Transponder Programming
+                  {t('footer.transponderProgramming')}
                 </a>
               </li>
               <li>
                 <a href="#services" className="hover:text-primary transition-colors">
-                  Emergency Lockout
+                  {t('footer.emergencyLockout')}
                 </a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-lg font-semibold text-white mb-4">Contact</h4>
+            <h4 className="text-lg font-semibold text-white mb-4">{t('footer.contact')}</h4>
             <ul className="space-y-2">
               <li className="flex items-center">
                 <Phone className="w-4 h-4 mr-2 text-primary" />
@@ -63,11 +66,11 @@ export default function Footer() {
               </li>
               <li className="flex items-center">
                 <MapPin className="w-4 h-4 mr-2 text-primary" />
-                <span>Tbilisi, Georgia</span>
+                <span>{t('footer.tbilisiGeorgia')}</span>
               </li>
               <li className="flex items-center">
                 <Clock className="w-4 h-4 mr-2 text-primary" />
-                <span>24/7 Emergency Service</span>
+                <span>{t('footer.247EmergencyService')}</span>
               </li>
             </ul>
           </div>

@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight, LucideIcon } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
 
 interface ServiceCardProps {
   id: string;
@@ -30,10 +31,12 @@ export default function ServiceCard({
   color,
   delay = 0 
 }: ServiceCardProps) {
+  const { t } = useLanguage();
+  
   const showServiceDetails = (serviceId: string) => {
     // In a real implementation, this would open a detailed modal or navigate to a detailed page
     const phone = '+995555123456';
-    const message = `Hi, I'm interested in ${title}. Can you provide more details?`;
+    const message = t('whatsapp.serviceInterest').replace('{service}', title);
     const whatsappUrl = `https://wa.me/${phone.replace(/[^\d]/g, '')}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -55,7 +58,7 @@ export default function ServiceCard({
           onClick={() => showServiceDetails(id)}
           className="text-primary hover:text-blue-800 p-0 h-auto font-semibold"
         >
-          Learn More <ArrowRight className="w-4 h-4 ml-1" />
+          {t('services.learnMore')} <ArrowRight className="w-4 h-4 ml-1" />
         </Button>
       </CardContent>
     </Card>

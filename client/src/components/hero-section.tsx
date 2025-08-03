@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Phone, Calculator, Clock, Car, Shield, ChevronDown } from "lucide-react";
+import { useLanguage } from "@/contexts/language-context";
 
 export default function HeroSection() {
+  const { t } = useLanguage();
+  
   const scrollToPricing = () => {
     const element = document.getElementById('pricing');
     if (element) {
@@ -25,10 +28,10 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="text-white animate-slide-in-left">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Professional <span className="text-secondary">Automotive</span> Locksmith in Tbilisi
+              {t('hero.title')}
             </h1>
             <p className="text-xl mb-8 text-blue-100">
-              Lost car keys? Locked out? We're Tbilisi's #1 automotive locksmith service with 24/7 emergency response and mobile key cutting.
+              {t('hero.subtitle')}
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
@@ -39,7 +42,7 @@ export default function HeroSection() {
               >
                 <a href="tel:+995555123456">
                   <Phone className="w-5 h-5 mr-2" />
-                  Call Now: +995 555 123 456
+                  {t('hero.callNow')}
                 </a>
               </Button>
               <Button 
@@ -48,22 +51,22 @@ export default function HeroSection() {
                 className="bg-secondary hover:bg-yellow-600 text-gray-900 text-lg"
               >
                 <Calculator className="w-5 h-5 mr-2" />
-                Get Price Quote
+                {t('hero.getPriceQuote')}
               </Button>
             </div>
 
             <div className="flex items-center space-x-6 text-blue-100">
               <div className="flex items-center">
                 <Clock className="w-5 h-5 mr-2 text-secondary" />
-                <span>24/7 Service</span>
+                <span>{t('hero.247Service')}</span>
               </div>
               <div className="flex items-center">
                 <Car className="w-5 h-5 mr-2 text-secondary" />
-                <span>Mobile Service</span>
+                <span>{t('hero.mobileService')}</span>
               </div>
               <div className="flex items-center">
                 <Shield className="w-5 h-5 mr-2 text-secondary" />
-                <span>Licensed & Insured</span>
+                <span>{t('hero.licensedInsured')}</span>
               </div>
             </div>
           </div>
