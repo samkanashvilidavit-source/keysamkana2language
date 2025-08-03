@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
 export type Language = 'en' | 'ka';
 
@@ -18,8 +18,18 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   const [language, setLanguage] = useState<Language>('en');
 
   const t = (key: string): string => {
-    return translations[language]?.[key] || translations.en[key] || key;
+    return (translations[language] as any)?.[key] || (translations.en as any)[key] || key;
   };
+
+  // Apply Georgian font class when language changes
+  useEffect(() => {
+    const body = document.body;
+    if (language === 'ka') {
+      body.classList.add('language-georgian');
+    } else {
+      body.classList.remove('language-georgian');
+    }
+  }, [language]);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
